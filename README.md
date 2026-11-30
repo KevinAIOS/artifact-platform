@@ -1,59 +1,18 @@
 # artifact-platform
 
-把开源 [KevinAIOS/artifact](https://github.com/KevinAIOS/artifact) 接到控制面板的薄适配层：同一份 JSON store，由 HTTP API、MCP 和网页面板共用。
+把开源 [KevinAIOS/artifact](https://github.com/KevinAIOS/artifact) 接到本机看板的薄适配层：同一份 JSON store，由 HTTP API、MCP 和网页面板共用。
 
-## 目录
+## 安装
 
-| 路径 | 内容 |
-| --- | --- |
-| `store.py` | JSON store 读写（Artifact／View／序列／业务页） |
-| `server.py` | HTTP API，默认端口 **8770** |
-| `mcp/server.py` | MCP（stdio），工具见 `SKILL.md` |
-| `harness_scan.py`、`harness_dispatch.py` | 本机 harness 发现与派发 |
-| `grok-bot-mcp/` | Grok Bot harness 的 MCP |
-| `ui/` | 静态网页面板 |
-| `scripts/` | 状态上报、样例页重建、冒烟脚本 |
-| `docs/`、`*.md` | 协议与行为说明 |
-| `tests/`、`test_harness_dispatch.py`、`ui/tests/` | 测试 |
-| `examples/empty-store.json` | 空店模板 |
-
-## Store
-
-默认 `~/.artifact-platform/store.json`，用 `ARTIFACT_STORE` 覆盖。文件不存在时按空店读取。
-
-## 运行
+把这个仓库交给你电脑上的 AI 助手（Claude Code、Codex 等），对它说「帮我装好」。助手会读 [`harness/INSTALL.md`](./harness/INSTALL.md)（或 `SKILL.md` 的 Install 一节），然后运行：
 
 ```bash
-# API（http://127.0.0.1:8770）
-python3 server.py
-
-# UI：静态服务，端口 8766 会自动连到 8770（其他端口连 +4；也可用 ?api=http://host:port 覆盖）
-cd ui && python3 -m http.server 8766
+bash scripts/install.sh
 ```
 
-## MCP
+装好后打开看板：**http://127.0.0.1:8766**
 
-见 `mcp.json.example`（在仓库根目录运行；或把 `mcp/server.py` 换成绝对路径）：
-
-```json
-{
-  "mcpServers": {
-    "artifact-platform": {
-      "command": "python3",
-      "args": ["mcp/server.py"],
-      "env": { "ARTIFACT_STORE": "~/.artifact-platform/store.json" }
-    }
-  }
-}
-```
-
-## 测试
-
-```bash
-python3 -m unittest test_harness_dispatch
-python3 -m unittest discover -s tests -p 'test_*.py'
-cd ui && node --test tests/*.js
-```
+目前支持 macOS，Linux 也能用。数据存在 `~/.artifact-platform/store.json`，已有的数据不会被覆盖。本安装不包含 Grok Bot；状态灯只在你已经装了 Grok Bot 时才会亮。
 
 ## License
 

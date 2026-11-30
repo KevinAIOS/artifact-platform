@@ -9,6 +9,17 @@ description: Platform adapter for Artifacts — sync Name+Reference objects and 
 
 依赖工具：**平台 MCP**（`artifact-platform`）或 HTTP `http://127.0.0.1:8770`。不要绕开平台 store 只写本地 `~/.artifact`。
 
+## Install
+
+用户让你安装本仓库时，在仓库根目录运行 `bash scripts/install.sh`（可重复运行）。它会：
+
+- 建 `~/.artifact-platform/store.json`（已有就不动）
+- 起 API `127.0.0.1:8770` 和 UI `127.0.0.1:8766`
+- 安装本 skill 和 `artifact-platform` MCP（Claude Code／Codex）
+- 本机已有 Grok Bot 时装状态上报，没有就跳过；不安装也不启动 Grok Bot，绝不运行 `grokbot launch`
+
+用 `curl -s http://127.0.0.1:8770/health` 验证，然后打开 http://127.0.0.1:8766 。端口被占、权限不足等失败处理，以及 `--prefix`／`--api-port`／`--ui-port`／`--uninstall` 的用法，见 `harness/INSTALL.md`。
+
 ## Agent 自判：事先建 vs 事后找（不要让用户选模式）
 
 **判断写在本 skill，不写进 MCP 工具 schema。** UI 不再提供「直接建｜去会话里找」开关。
