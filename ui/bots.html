@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<link rel="stylesheet" href="live-bind.css?v=202611240600">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>有哪些 bot</title>
+<link rel="stylesheet" href="style.css?v=202611240600">
+</head>
+<body data-page="bots">
+<header class="topbar">
+  <a class="brand" href="index.html#artifacts">Artifact 原型</a>
+  <nav class="tabs" aria-label="页面">
+    <a href="index.html#classes">全部类</a>
+    <a href="bots.html?v=202611231200" aria-current="page">有哪些 bot</a>
+  </nav>
+</header>
+<main class="bots-audit">
+  <h1>有哪些 bot</h1>
+  <p class="muted">清单来自 Grok Bot harness 的 MCP 工具 <code>list_bots</code>（平台不自己读 bot 目录）。是否绑到岗位，由平台按隔离店里的岗位补上。</p>
+  <div class="bots-filter" role="group" aria-label="按类型筛选">
+    <button type="button" data-kind="all" aria-pressed="true">全部</button>
+    <button type="button" data-kind="bot" aria-pressed="false">bot</button>
+    <button type="button" data-kind="group" aria-pressed="false">群</button>
+  </div>
+  <p id="bots-summary" role="status">加载中…</p>
+  <div class="table-wrap">
+    <table id="bots-table" hidden>
+      <thead><tr><th>类型</th><th>名字</th><th>岗位</th><th>运行状态</th><th>harness</th><th>id</th><th>说明</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</main>
+<script src="boot-live-bind.js?v=202611240600"></script>
+<script src="agent/lamp.js?v=202611240600"></script>
+<script src="bots.js?v=202611240600"></script>
+</body>
+</html>

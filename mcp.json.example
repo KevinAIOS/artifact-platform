@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "artifact-platform": {
+      "command": "python3",
+      "args": ["mcp/server.py"],
+      "env": {
+        "ARTIFACT_STORE": "~/.artifact-platform/store.json"
+      }
+    }
+  }
+}

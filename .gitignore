@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.venv/
+venv/
+
+# Node
+node_modules/
+
+# Local MCP / agent config
+.mcp.json
+.claude/
+.claude/settings.local.json
+
+# Secrets
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*token*
+*secret*
+credentials*.json
+
+# Runtime and local store data
+runtime/
+store.json
+store-empty.json
+platform.json
+harness-inventory.json
+*.json.lock
+*.lock
+*.tmp
+bots.json
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*~

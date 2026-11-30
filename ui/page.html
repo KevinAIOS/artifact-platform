@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<link rel="stylesheet" href="live-bind.css?v=202611250602">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>业务页</title>
+<link rel="stylesheet" href="style.css?v=202611250602">
+<link rel="stylesheet" href="agent/styles.css?v=202611250602">
+<link rel="stylesheet" href="https://unpkg.com/tabulator-tables@6.3.1/dist/css/tabulator_midnight.min.css">
+</head>
+<body data-page="page">
+<header class="topbar">
+  <a class="brand" href="index.html">Artifact 原型</a>
+  <nav class="tabs" aria-label="页面">
+    <a href="index.html#classes">全部类</a>
+  </nav>
+</header>
+<main>
+  <div class="page-head">
+    <h1 id="page-title" class="page-title">业务页</h1>
+  </div>
+  <div class="utter-wrap page-utter" id="page-utter" hidden>
+    <form class="talk utter-talk" id="utter-form" autocomplete="off">
+      <div class="utter-field">
+        <div id="utter-highlight" class="utter-highlight" aria-hidden="true"></div>
+        <input id="utter-input" name="utter" autocomplete="off" maxlength="200"
+          placeholder="对这一页说一句话，交给扫描到的第一个可派发助手（@ 可换）"
+          aria-label="一句话交给面板这台机器上的助手修改这一页"
+          aria-autocomplete="list" aria-controls="mention-menu" aria-expanded="false">
+      </div>
+      <button type="submit" id="utter-submit" disabled>发送</button>
+    </form>
+    <p class="talk-note" id="utter-note" role="status"></p>
+    <div class="talk-steps" id="utter-steps" hidden></div>
+  </div>
+  <div id="page-root">
+    <!-- 初始占位：page.js 把看板／页面 mount 上来时整块替换；不写死岗位文案 -->
+    <div class="page-skeleton" aria-busy="true">
+      <span class="sr-only">加载中</span>
+      <section class="panel skeleton" aria-hidden="true"><span class="sk-bar sk-strong" style="width:42%"></span></section>
+      <section class="panel skeleton" aria-hidden="true">
+        <div class="sk-row"><span class="sk-bar sk-strong" style="width:64px"></span><span class="sk-dot"></span><span class="sk-bar" style="width:70%"></span><span class="sk-bar" style="width:80%"></span><span class="sk-rail"></span></div>
+        <div class="sk-row"><span class="sk-bar sk-strong" style="width:64px"></span><span class="sk-dot"></span><span class="sk-bar" style="width:70%"></span><span class="sk-bar" style="width:80%"></span><span class="sk-rail"></span></div>
+        <div class="sk-row"><span class="sk-bar sk-strong" style="width:64px"></span><span class="sk-dot"></span><span class="sk-bar" style="width:70%"></span><span class="sk-bar" style="width:80%"></span><span class="sk-rail"></span></div>
+        <div class="sk-row"><span class="sk-bar sk-strong" style="width:64px"></span><span class="sk-dot"></span><span class="sk-bar" style="width:70%"></span><span class="sk-bar" style="width:80%"></span><span class="sk-rail"></span></div>
+        <div class="sk-row"><span class="sk-bar sk-strong" style="width:64px"></span><span class="sk-dot"></span><span class="sk-bar" style="width:70%"></span><span class="sk-bar" style="width:80%"></span><span class="sk-rail"></span></div>
+        <div class="sk-row"><span class="sk-bar sk-strong" style="width:64px"></span><span class="sk-dot"></span><span class="sk-bar" style="width:70%"></span><span class="sk-bar" style="width:80%"></span><span class="sk-rail"></span></div>
+      </section>
+    </div>
+  </div>
+</main>
+<div id="mention-menu" class="mention-menu" role="listbox" hidden></div>
+<div class="tooltip" id="tooltip" role="tooltip" hidden></div>
+<script src="boot-live-bind.js?v=202611250602"></script>
+<script src="data.js?v=202611250602"></script>
+<script src="registry.js?v=202611250602"></script>
+<script src="theme.js?v=202611250602"></script>
+<script src="nav.js?v=202611250602"></script>
+<script src="https://unpkg.com/tabulator-tables@6.3.1/dist/js/tabulator.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.6/Sortable.min.js"></script>
+<script src="compose-help.js?v=202611250602"></script>
+<script src="views.js?v=202611250602"></script>
+<script src="agent/lamp.js?v=202611250602"></script>
+<script src="agent/board.js?v=202611250602"></script>
+<script src="page.js?v=202611250602"></script>
+<script src="app.js?v=202611250602"></script>
+</body>
+</html>

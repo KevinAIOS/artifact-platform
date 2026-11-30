@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<link rel="stylesheet" href="live-bind.css?v=202611240600">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>信号</title>
+<link rel="stylesheet" href="style.css?v=202611240600">
+</head>
+<body data-page="signal">
+<header class="topbar">
+  <a class="brand" href="index.html#artifacts">Artifact 原型</a>
+      <nav class="tabs" aria-label="页面">
+    <a href="index.html#classes" aria-current="page">全部类</a>
+  </nav>
+</header>
+<main>
+  <div class="crumb" id="crumb"></div>
+  <div class="head">
+    <div>
+      <h1 id="signal-name"></h1>
+      <p class="sub" id="signal-status"></p>
+    </div>
+    <span class="pill">示例配置</span>
+  </div>
+
+  <div class="grid-2">
+    <section class="card">
+      <h2>信号配置</h2>
+      <dl>
+        <div class="config-row"><dt>观测层级</dt><dd id="cfg-level"></dd></div>
+        <div class="config-row"><dt>评价窗口</dt><dd id="cfg-window"></dd></div>
+        <div class="config-row"><dt>指标</dt><dd id="cfg-metrics"></dd></div>
+        <div class="config-row"><dt>观测对象</dt><dd id="cfg-objects"></dd></div>
+      </dl>
+      <div class="reads" id="reads"></div>
+    </section>
+
+    <section class="card">
+      <h2>模拟信号状态</h2>
+      <div id="states" style="margin-top:8px" role="radiogroup" aria-label="模拟信号状态"></div>
+      <div class="mode" id="mode">
+        <div class="mode-title" id="mode-title"></div>
+        <p class="mode-text" id="mode-text"></p>
+      </div>
+      <p class="footnote">交互仅说明控制权限如何随事件影响变化；阈值应由真实业务基线和预算确定。</p>
+    </section>
+  </div>
+
+  <form class="talk" id="talk">
+    <input type="text">
+    <button type="submit" disabled>发送</button>
+  </form>
+  <p class="talk-note" id="talk-note" role="status"></p>
+
+  <section class="card">
+    <div class="card-head">
+      <div><h2>任务</h2><span class="muted small" id="task-summary"></span></div>
+      <label class="switch"><input type="checkbox" id="show-all">显示子任务</label>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>任务</th><th>负责岗</th><th>涉及对象</th><th class="num">复盘点</th><th class="num">读数前</th><th class="num">读数后</th><th>状态</th></tr>
+        </thead>
+        <tbody id="task-rows"></tbody>
+      </table>
+    </div>
+    <p class="footnote" id="read-format"></p>
+  </section>
+
+  <div id="siblings"></div>
+</main>
+<script src="boot-live-bind.js?v=202611240600"></script>
+<script src="data.js?v=202611240600"></script>
+<script src="registry.js?v=202611240600"></script>
+<script src="theme.js?v=202611240600"></script>
+<script src="nav.js?v=202611240600"></script>
+<script src="app.js?v=202611240600"></script>
+</body>
+</html>

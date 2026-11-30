@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<link rel="stylesheet" href="live-bind.css?v=202611240600">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>全部 Artifact</title>
+<link rel="stylesheet" href="style.css?v=202611240600">
+</head>
+<body data-page="artifacts-all">
+<header class="topbar">
+  <a class="brand" href="index.html#artifacts">Artifact 原型</a>
+      <nav class="tabs" aria-label="页面">
+    <a href="index.html#classes">全部类</a>
+  </nav>
+</header>
+<main>
+  <div class="crumb"><a href="index.html#artifacts">Artifact</a> › 全部</div>
+  <div class="head">
+    <div>
+      <h1>全部 Artifact</h1>
+    </div>
+    <a class="btn ghost" href="index.html#artifacts">← 回首页</a>
+  </div>
+
+  <section class="card" id="artifacts-all">
+    <div class="card-head">
+      <div>
+        <h2>Artifact 列表</h2>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>名称</th><th>Reference</th><th>类</th><th>信号</th><th>类型</th></tr>
+        </thead>
+        <tbody id="artifact-rows"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+<script src="boot-live-bind.js?v=202611240600"></script>
+<script src="data.js?v=202611240600"></script>
+<script src="registry.js?v=202611240600"></script>
+<script src="theme.js?v=202611240600"></script>
+<script src="nav.js?v=202611240600"></script>
+<script src="app.js?v=202611240600"></script>
+</body>
+</html>

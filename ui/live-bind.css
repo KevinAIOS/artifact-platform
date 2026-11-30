@@ -1,0 +1,32 @@
+
+#live-bind-banner {
+  position: sticky; top: 0; z-index: 40;
+  background: #1f3d2d; color: #e7f6ec;
+  font: 13px/1.45 system-ui, sans-serif;
+  padding: 8px 16px;
+  border-bottom: 1px solid #2f5a42;
+}
+.bot-bind { font-size: 12px; line-height: 1.4; margin-top: 4px; }
+.bot-bind.ok { color: #1b5e3a; }
+.bot-bind.missing { color: #8a4b12; }
+.bot-bind .tnum { font-variant-numeric: tabular-nums; font-size: 11px; opacity: .8; word-break: break-all; }
+.role-head .bot-bind { margin: 6px 0 0; }
+#live-bind-banner a { color: #bfe8cf; margin-left: 8px; }
+.bots-audit { max-width: 1200px; }
+.bots-audit h1 { margin: 16px 0 6px; }
+.bots-filter { display: flex; gap: 6px; margin: 12px 0; }
+.bots-filter button { padding: 4px 12px; border: 1px solid currentColor; background: none; color: inherit; border-radius: 4px; cursor: pointer; opacity: .7; }
+.bots-filter button[aria-pressed="true"] { opacity: 1; font-weight: 600; }
+.bots-kind { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 12px; background: #2a5a40; color: #e7f6ec; }
+.bots-kind.kind-group { background: #6b4a1a; color: #fbeedd; }
+.bots-bound { color: #3fae72; font-weight: 600; }
+.bots-id { font-size: 11px; font-variant-numeric: tabular-nums; opacity: .75; }
+.bots-desc { white-space: normal; max-width: 360px; font-size: 12px; }
+.bots-error { color: #d0603a; font-weight: 600; }
+
+.run-state { display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: 8px; font-size: 11px; font-weight: 600; vertical-align: 1px; }
+.run-state.rs-working { background: #d9edc4; color: #215e18; }
+.run-state.rs-idle { background: #ececec; color: #555; }
+.run-state.rs-needs_input { background: #f8e2b8; color: #6b4a00; }
+.bots-unread { margin-left: 6px; font-size: 11px; color: #a15a12; }
+.bot-bind .run-state { margin-left: 4px; }

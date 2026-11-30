@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<link rel="stylesheet" href="live-bind.css?v=202611240600">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>注册信号</title>
+<link rel="stylesheet" href="style.css?v=202611240600">
+</head>
+<body data-page="register-signal">
+<header class="topbar">
+  <a class="brand" href="index.html#artifacts">Artifact 原型</a>
+      <nav class="tabs" aria-label="页面">
+    <a href="index.html#classes" aria-current="page">全部类</a>
+  </nav>
+</header>
+<main class="register">
+  <div class="crumb"><a href="index.html#artifacts">Artifact</a>
+    <a href="index.html#signals">信号</a> › 注册信号</div>
+  <div class="head">
+    <div>
+      <h1>注册信号</h1>
+      
+    </div>
+  </div>
+
+  <form class="card" id="register-form">
+    <label class="field"><span>名称</span>
+      <input name="name" required maxlength="40" placeholder="如：小红书获客效率" autofocus>
+    </label>
+    <fieldset class="field">
+      <legend>挂到哪些类（至少选 1 个）</legend>
+      <div class="check-list" id="class-options"></div>
+    </fieldset>
+    <label class="field"><span>观测说明／指标</span>
+      <input name="note" required maxlength="80" placeholder="如：滚动 7 天获客成本不高于 ¥25">
+    </label>
+    <label class="field"><span>初始状态</span>
+      <select name="state" id="state-options"></select>
+    </label>
+    <p class="form-error" id="form-error" role="alert"></p>
+    <div class="form-actions">
+      <button class="btn" type="submit">注册信号</button>
+      <a href="index.html#signals">取消</a>
+    </div>
+  </form>
+</main>
+<script src="boot-live-bind.js?v=202611240600"></script>
+<script src="data.js?v=202611240600"></script>
+<script src="registry.js?v=202611240600"></script>
+<script src="theme.js?v=202611240600"></script>
+<script src="nav.js?v=202611240600"></script>
+<script src="app.js?v=202611240600"></script>
+</body>
+</html>

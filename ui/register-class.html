@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<link rel="stylesheet" href="live-bind.css?v=202611240600">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>注册类</title>
+<link rel="stylesheet" href="style.css?v=202611240600">
+</head>
+<body data-page="register-class">
+<header class="topbar">
+  <a class="brand" href="index.html#artifacts">Artifact 原型</a>
+      <nav class="tabs" aria-label="页面">
+    <a href="index.html#classes" aria-current="page">全部类</a>
+  </nav>
+</header>
+<main class="register">
+  <div class="crumb"><a href="index.html#artifacts">Artifact</a>
+    <a href="index.html#classes">全部类</a> › 注册类</div>
+  <div class="head">
+    <div>
+      <h1>注册类</h1>
+      
+    </div>
+  </div>
+
+  <form class="card" id="register-form">
+    <label class="field"><span>名称</span>
+      <input name="name" required maxlength="40" placeholder="如：小红书增长业务" autofocus>
+    </label>
+    <label class="field"><span>一句话说明</span>
+      <input name="desc" required maxlength="80" placeholder="如：小红书渠道的账号矩阵，负责发帖和获客。">
+    </label>
+    <label class="field"><span>实例单位</span>
+      <input name="noun" required maxlength="10" list="noun-options" placeholder="如：账号、门店、文章">
+      <datalist id="noun-options">
+        <option value="账号"></option>
+        <option value="门店"></option>
+        <option value="文章"></option>
+      </datalist>
+    </label>
+    <p class="form-error" id="form-error" role="alert"></p>
+    <div class="form-actions">
+      <button class="btn" type="submit">注册类</button>
+      <a href="index.html#classes">取消</a>
+    </div>
+  </form>
+</main>
+<script src="boot-live-bind.js?v=202611240600"></script>
+<script src="data.js?v=202611240600"></script>
+<script src="registry.js?v=202611240600"></script>
+<script src="theme.js?v=202611240600"></script>
+<script src="nav.js?v=202611240600"></script>
+<script src="app.js?v=202611240600"></script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+/* 「全部类」现网目录页的板子外观：从 ontology-smoke/smoke.css 抽出的纯视觉部分，作用域 .catalog。
+   令牌走 style.css（html[data-surface="ivory"]）和 agent/styles.css（.panel / 骨架）。 */
+.catalog main { max-width: 1080px; }
+.catalog .page-head { display: block; margin-bottom: 24px; }
+.catalog .page-head h1 { margin: 0; font-size: 30px; }
+.catalog .page-head .sub { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+.catalog .page-head .sub:empty { display: none; }
+
+.catalog .board { margin-bottom: 28px; }
+.catalog .board-head { margin-bottom: 10px; }
+.catalog .board-head h2 { margin: 0; font-size: 17px; font-weight: 600; }
+.catalog .board-head .strip-label { margin: 2px 0 0; font-size: 13px; }
+.catalog .panel { padding: 6px 20px; }
+
+/* 类卡：沿用早期类卡（.entry）的留白和字号 */
+.catalog .entries { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.catalog .entry { cursor: pointer; }
+.catalog .entry:focus-visible { outline: 2px solid var(--strong-line); outline-offset: 2px; }
+.catalog .entry.is-open { background: var(--raised); }
+.catalog .entry-num { font-size: 30px; font-weight: 600; line-height: 1.2; font-variant-numeric: tabular-nums; margin: 2px 0 6px; }
+.catalog .entry-name { font-size: 18px; margin: 2px 0 10px; }
+.catalog .entry-foot { color: var(--muted); }
+
+.catalog .class-detail { margin-top: 16px; }
+.catalog .detail-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.catalog .detail-head .muted { font-weight: 400; font-size: 14px; }
+.catalog .detail-close { border: 0; background: transparent; color: var(--muted); font: inherit; font-size: 13px; cursor: pointer; padding: 2px 6px; border-radius: 6px; }
+.catalog .detail-close:hover { color: var(--ink); background: var(--hover); }
+
+/* 表 */
+.catalog table { width: 100%; border-collapse: collapse; }
+.catalog th { padding: 12px 12px 8px; }
+.catalog td { padding: 12px; white-space: normal; overflow-wrap: anywhere; color: var(--ink-2); vertical-align: top; font-size: 14px; }
+.catalog td:first-child { color: var(--ink); font-weight: 500; }
+.catalog td.nowrap { white-space: nowrap; }
+.catalog td.tnum { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.catalog td.ref { color: var(--muted); font-size: 12px; }
+.catalog td.clip { width: 30%; }
+.catalog .clamp { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.catalog th:first-child, .catalog td:first-child { padding-left: 0; }
+.catalog th:last-child, .catalog td:last-child { padding-right: 0; }
+.catalog tbody tr:last-child td { border-bottom: 0; }
+
+/* 状态行 */
+.catalog .srow { display: grid; grid-template-columns: minmax(120px, 220px) 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+.catalog .srow:last-child { border-bottom: 0; }
+.catalog .sname { display: flex; align-items: baseline; font-weight: 500; overflow-wrap: anywhere; }
+.catalog .sname .dot { align-self: center; }
+.catalog .sread { color: var(--ink); }
+.catalog .snote { color: var(--ink-2); font-size: 14px; margin-top: 2px; }
+.catalog .sextra { color: var(--muted); font-size: 13px; margin-top: 2px; }
+
+/* 树 */
+.catalog .tree details.troot { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.catalog .tree details.troot:last-child { border-bottom: 0; }
+.catalog .tree summary { cursor: pointer; list-style-position: inside; }
+.catalog .tree .troot > summary { font-weight: 500; }
+.catalog .tree summary .muted { font-weight: 400; font-size: 13px; margin-left: 8px; }
+.catalog .tgroup { margin: 8px 0 0 16px; padding-left: 14px; border-left: 1px solid var(--line); }
+.catalog .tlabel { color: var(--muted); font-size: 13px; margin: 4px 0 2px; }
+.catalog .tleaf { color: var(--ink-2); font-size: 14px; padding: 3px 0; }
+.catalog .tleaf b { color: var(--ink); font-weight: 500; }
+.catalog .tleaf .tc { color: var(--muted); font-size: 12px; margin-right: 8px; font-variant-numeric: tabular-nums; }
+.catalog .tnode > .tgroup { margin-top: 2px; }
+
+/* 骨架 & 错误 */
+.catalog .catalog-skeleton { display: grid; gap: 16px; }
+.catalog .catalog-skeleton .entries .entry { cursor: default; min-height: 150px; }
+.catalog .catalog-skeleton .panel { padding: 20px; }
+.catalog .catalog-skeleton .sk-line { padding: 12px 0; }
+.catalog .catalog-skeleton .sk-line + .sk-line { border-top: 1px solid var(--line); }
+.catalog .load-error { padding: 20px; }
+.catalog .load-error h2 { margin: 0 0 6px; font-size: 17px; }
+.catalog .load-error p { margin: 4px 0; color: var(--ink-2); }
+.catalog .load-error button { margin-top: 10px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); font: inherit; cursor: pointer; }
+
+@media (max-width: 720px) {
+  .catalog .srow { grid-template-columns: 1fr; gap: 2px; }
+}
+
+/* 日常输入框（2026-11-24）：「全部类」标题下、看板上的普通输入区。空态时同一个节点由
+   classes-empty.css（body.catalog-empty 下）浮到示例底图上；这里只管有内容的时候。
+   宽度跟目录主列（.catalog main 的 max-width: 1080px）左右对齐，不再单独收窄到 760px。 */
+.catalog #catalog-compose { margin: -8px 0 28px; }
+.catalog #catalog-compose[hidden] { display: none; }
+body.catalog:not(.catalog-empty) #catalog-compose .catalog-compose {
+  max-width: none;
+  width: 100%;
+  box-sizing: border-box;
+  min-width: 0;
+}

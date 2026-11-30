@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<link rel="stylesheet" href="live-bind.css?v=202611240600">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>高级新建 Artifact</title>
+<link rel="stylesheet" href="style.css?v=202611240600">
+</head>
+<body data-page="register-artifact">
+<header class="topbar">
+  <a class="brand" href="index.html#artifacts">Artifact 原型</a>
+      <nav class="tabs" aria-label="页面">
+    <a href="index.html#classes">全部类</a>
+  </nav>
+</header>
+<main class="register">
+  <div class="crumb"><a href="index.html#artifacts">Artifact 列表</a> › 高级新建</div>
+  <div class="head">
+    <div>
+      <h1>高级新建</h1>
+      
+    </div>
+  </div>
+
+  <form class="card" id="register-form">
+    <label class="field"><span>名称</span>
+      <input name="name" required maxlength="80" placeholder="如：春天穿搭" autofocus>
+    </label>
+    <label class="field"><span>挂类（可空）</span>
+      <input name="className" maxlength="40" list="class-name-options" placeholder="如：小红书帖子">
+      <datalist id="class-name-options"></datalist>
+    </label>
+    <label class="field"><span>类型</span>
+      <select name="kind">
+        <option value="">不指定</option>
+        <option value="virtual">虚（占位）</option>
+        <option value="real">实</option>
+      </select>
+    </label>
+    <details class="adv-details">
+      <summary>高级：自定义 Reference</summary>
+      <label class="field" style="margin-top:12px"><span>Reference（可空，空则生成 art://…）</span>
+        <input name="reference" maxlength="200" placeholder="如：https://… 或 art://spring-outfit">
+      </label>
+    </details>
+    <p class="form-error" id="form-error" role="alert"></p>
+    <div class="form-actions">
+      <button class="btn" type="submit">创建 Artifact</button>
+      <a href="index.html#artifacts">取消</a>
+    </div>
+  </form>
+</main>
+<script src="boot-live-bind.js?v=202611240600"></script>
+<script src="data.js?v=202611240600"></script>
+<script src="registry.js?v=202611240600"></script>
+<script src="theme.js?v=202611240600"></script>
+<script src="nav.js?v=202611240600"></script>
+<script src="app.js?v=202611240600"></script>
+</body>
+</html>
